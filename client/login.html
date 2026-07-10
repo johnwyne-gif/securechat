@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SecureChat - Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      min-height: 100vh;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center p-4">
+  <div class="glass rounded-2xl p-8 w-full max-w-md shadow-2xl">
+    <div class="text-center mb-8">
+      <div class="text-6xl mb-3">🛡️</div>
+      <h1 class="text-3xl font-bold text-white">SecureChat</h1>
+      <p class="text-slate-400 mt-2">Your conversations. Your keys. Your privacy.</p>
+    </div>
+
+    <div id="auth-forms">
+      <!-- Login Form -->
+      <form id="login-form" class="space-y-4">
+        <input id="login-username" type="text" placeholder="Username" required
+          class="w-full px-4 py-3 bg-slate-800 text-white rounded-lg border border-slate-700 focus:border-blue-500 focus:outline-none">
+        <input id="login-password" type="password" placeholder="Password" required
+          class="w-full px-4 py-3 bg-slate-800 text-white rounded-lg border border-slate-700 focus:border-blue-500 focus:outline-none">
+        <button type="submit" 
+          class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition">
+          Login
+        </button>
+      </form>
+
+      <p class="text-center text-slate-400 mt-6">
+        No account? 
+        <a href="#" id="show-register" class="text-blue-400 hover:underline">Create one</a>
+      </p>
+    </div>
+
+    <div id="register-forms" class="hidden space-y-4">
+      <form id="register-form" class="space-y-4">
+        <input id="register-username" type="text" placeholder="Choose username" required
+          class="w-full px-4 py-3 bg-slate-800 text-white rounded-lg border border-slate-700 focus:border-blue-500 focus:outline-none">
+        <input id="register-password" type="password" placeholder="Choose password (min 8 chars)" minlength="8" required
+          class="w-full px-4 py-3 bg-slate-800 text-white rounded-lg border border-slate-700 focus:border-blue-500 focus:outline-none">
+        <button type="submit" 
+          class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-semibold transition">
+          Create Account
+        </button>
+      </form>
+      <p class="text-center text-slate-400 mt-6">
+        Already have an account? 
+        <a href="#" id="show-login" class="text-blue-400 hover:underline">Login</a>
+      </p>
+    </div>
+
+    <div id="status" class="mt-4 text-center text-sm"></div>
+  </div>
+
+  <script src="js/crypto.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
